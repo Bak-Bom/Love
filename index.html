@@ -303,42 +303,105 @@ body{
 </div>
 
 <div class="overlay" id="overlay">
-  <div class="popup">
-    <div id="text"></div>
-    <button class="btn" id="closeBtn" onclick="closeAll()">หมก</button>
-  </div>
+<div class="popup">
+  <div id="text"></div>
+
+  <button class="btn" id="nextBtn" onclick="nextStep()">กดต่อ</button>
+  <button class="btn" id="yesBtn" onclick="finalReveal()">บอกสิ 💖</button>
+  <button class="btn" id="noBtn" onclick="tease()">ไม่บอก 😝</button>
+
+  <button class="btn" id="closeBtn" onclick="closeAll()">หมก</button>
 </div>
 
 <script>
-const overlay=document.getElementById("overlay");
-const textEl=document.getElementById("text");
-const closeBtn=document.getElementById("closeBtn");
+const overlay = document.getElementById("overlay");
+const textEl = document.getElementById("text");
 
-const message="ไม่บอกหรอกหมก 🤭";
+const nextBtn = document.getElementById("nextBtn");
+const yesBtn = document.getElementById("yesBtn");
+const closeBtn = document.getElementById("closeBtn");
 
-function typeWriter(text){
-  textEl.innerHTML="";
-  closeBtn.style.display="none";
-  let i=0;
+let step = 0;
+let teaseCount = 0;
+
+const teaseMessages = [
+  "ไม่บอกหรอกหมก 🤭",
+  "ถามอีกแล้วนะ 😝",
+  "ใจเย็นนน~",
+  "เขินนะเว้ย 😳",
+  "อยากรู้ขนาดนั้นเลยเหรออ~",
+  "รู้แล้วจะทำยังไงก่อน 😈",
+  "แอบยิ้มอยู่ใช่ปะ 😏"
+];
+
+const finalMessage = "ไม่บอกหรอกหมก 🤭";
+
+function hideAll(){
+  nextBtn.style.display = "none";
+  yesBtn.style.display = "none";
+  closeBtn.style.display = "none";
+}
+
+function typeWriter(text, callback){
+  textEl.innerHTML = "";
+  hideAll();
+  let i = 0;
   function run(){
-    if(i<text.length){
-      textEl.innerHTML+=text[i]==="\n"?"<br>":text[i];
+    if(i < text.length){
+      textEl.innerHTML += text[i] === "\n" ? "<br>" : text[i];
       i++;
-      setTimeout(run,70+Math.random()*60);
-    }else{
-      closeBtn.style.display="inline-block";
+      setTimeout(run, 60 + Math.random()*80);
+    } else {
+      callback && callback();
     }
   }
   run();
 }
 
+function randomTease(){
+  return teaseMessages[Math.floor(Math.random()*teaseMessages.length)];
+}
+
 function openLetter(){
-  overlay.style.display="flex";
-  typeWriter(message);
+  step = 0;
+  teaseCount = 0;
+  overlay.style.display = "flex";
+  typeWriter("มีอะไรจะบอก…แต่ไม่บอก 😝", ()=>{
+    nextBtn.style.display = "inline-block";
+  });
+}
+
+function nextStep(){
+  teaseCount++;
+  if(teaseCount < 4){
+    typeWriter(randomTease(), ()=>{
+      nextBtn.style.display = "inline-block";
+    });
+  } else {
+    typeWriter("เอาจริงละ…จะบอกดีมั้ยน้าาาา 🤭", ()=>{
+      yesBtn.style.display = "inline-block";
+    });
+  }
+}
+
+yesBtn.addEventListener("mouseover", moveButton);
+yesBtn.addEventListener("touchstart", moveButton);
+
+function moveButton(){
+  const x = Math.random()*200 - 100;
+  const y = Math.random()*120 - 60;
+  yesBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function finalReveal(){
+  typeWriter(finalMessage, ()=>{
+    closeBtn.style.display = "inline-block";
+  });
 }
 
 function closeAll(){
-  overlay.style.display="none";
+  overlay.style.display = "none";
+  yesBtn.style.transform = "translate(0,0)";
 }
 </script>
 
