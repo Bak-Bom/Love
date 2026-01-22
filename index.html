@@ -3,405 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>จดหมายลับ</title>
+<title>🤭 อย่าคาดหวัง</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --bg1:#1a082a;
-  --bg2:#090413;
-  --fur:#e8c892;
-  --fur-dark:#d9b073;
-  --pink:#ff8fcf;
-  --hot:#ff4d9e;
-}
-
 *{box-sizing:border-box}
 
 body{
   margin:0;
   height:100vh;
-  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  font-family:'Itim', cursive;
+  background:
+    radial-gradient(circle at top,#ffd6ea,#cdb4ff,#1a082a);
+  overflow:hidden;
   display:flex;
   justify-content:center;
   align-items:center;
-  font-family:'Itim',cursive;
-  overflow:hidden;
 }
 
-.bear-wrap{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  animation:float 4s ease-in-out infinite;
-}
-
-@keyframes float{
-  50%{transform:translateY(-18px)}
-}
-
-.hint{
-  margin-top:20px;
-  color:#ff9fcf;
-  font-size:1.4rem;
-  opacity:.85;
-  animation:blinkText 2.6s infinite;
-}
-
-@keyframes blinkText{
-  50%{opacity:.4}
-}
-
-.bear{
-  position:relative;
-  width:220px;
-  height:300px;
-}
-
-.ear{
+.heart{
   position:absolute;
-  top:12px;
-  width:64px;
-  height:64px;
-  background:var(--fur-dark);
-  border-radius:50%;
-  z-index:1;
-}
-.ear.left{left:12px}
-.ear.right{right:12px}
-
-.face{
-  position:absolute;
-  top:48px;
-  left:50%;
-  transform:translateX(-50%);
-  width:170px;
-  height:160px;
-  background:var(--fur);
-  border-radius:50%;
-  box-shadow:inset 0 -8px 0 var(--fur-dark);
-  z-index:3;
-}
-
-.eye{
-  position:absolute;
-  top:62px;
-  width:16px;
-  height:16px;
-  background:#3a2817;
-  border-radius:50%;
-  animation:blink 4.8s infinite;
-}
-.eye.left{left:48px}
-.eye.right{right:48px}
-
-@keyframes blink{
-  0%,94%,100%{transform:scaleY(1)}
-  96%{transform:scaleY(.1)}
-}
-
-.blush{
-  position:absolute;
-  top:88px;
-  width:28px;
-  height:18px;
-  background:#ff9fbd;
-  border-radius:50%;
-  opacity:.7;
-}
-.blush.left{left:22px}
-.blush.right{right:22px}
-
-.nose{
-  position:absolute;
-  top:86px;
-  left:50%;
-  transform:translateX(-50%);
-  width:22px;
-  height:16px;
-  background:#5b3a1e;
-  border-radius:0 0 12px 12px;
-}
-.mouth{
-  position:absolute;
-  top:104px;
-  left:50%;
-  width:28px;
-  height:14px;
-  border-bottom:3px solid #5b3a1e;
-  border-radius:0 0 40px 40px;
-  transform:translateX(-50%);
-}
-
-.body{
-  position:absolute;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:150px;
-  height:130px;
-  background:var(--fur);
-  border-radius:80px;
-  box-shadow:inset 0 -8px 0 var(--fur-dark);
-  z-index:2;
-}
-
-.arm{
-  position:absolute;
-  top:150px;
-  width:46px;
-  height:78px;
-  background:var(--fur);
-  border-radius:40px;
-  z-index:4;
-}
-.arm.left{
-  left:-6px;
-  transform-origin:top right;
-  animation:wave 3s ease-in-out infinite;
-}
-.arm.right{
-  right:-6px;
-  transform-origin:top left;
-  animation:wave 3s ease-in-out infinite;
-  animation-delay:1.5s;
-}
-
-@keyframes wave{
-  50%{transform:rotate(16deg)}
-}
-
-.envelope-wrap{
-  position:absolute;
-  top:168px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:6;
-}
-
-.envelope{
-  width:92px;
-  height:62px;
-  background:#fff;
-  border-radius:12px;
-  box-shadow:0 12px 36px #ff8fcf99;
-  cursor:pointer;
-  animation:envFloat 2.6s ease-in-out infinite;
-}
-
-@keyframes envFloat{
-  50%{transform:translateY(-8px)}
-}
-
-.env-top{
-  position:absolute;
-  inset:0;
-  background:#ffe3f0;
-  clip-path:polygon(0 0,100% 0,50% 60%);
-  border-radius:12px 12px 0 0;
-}
-
-.env-heart{
-  position:absolute;
-  top:50%;
-  left:50%;
   width:18px;
   height:18px;
-  background:var(--hot);
-  transform:translate(-50%,-50%) rotate(45deg);
+  background:#ff7abf;
+  transform:rotate(45deg);
+  animation:floatUp linear infinite;
+  opacity:.35;
 }
-.env-heart::before,
-.env-heart::after{
+.heart::before,
+.heart::after{
   content:"";
   position:absolute;
-  width:100%;
-  height:100%;
-  background:var(--hot);
+  width:18px;
+  height:18px;
+  background:#ff7abf;
   border-radius:50%;
 }
-.env-heart::before{top:-50%}
-.env-heart::after{left:-50%}
+.heart::before{
+  top:-9px;
+  left:0;
+}
+.heart::after{
+  left:-9px;
+  top:0;
+}
 
-.overlay{
-  position:fixed;
+@keyframes floatUp{
+  from{
+    transform:translateY(100vh) rotate(45deg) scale(.5);
+    opacity:0;
+  }
+  to{
+    transform:translateY(-10vh) rotate(45deg) scale(1);
+    opacity:.5;
+  }
+}
+
+.step{
+  position:absolute;
   inset:0;
-  background:rgba(0,0,0,.85);
-  backdrop-filter:blur(16px);
-  display:none;
+  display:flex;
   justify-content:center;
   align-items:center;
-  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:.6s;
+}
+.step.active{
+  opacity:1;
+  pointer-events:auto;
 }
 
-.popup{
-  background:linear-gradient(135deg,#fff0f8,#ffd1f7);
-  padding:80px;
-  border-radius:60px;
+.card{
+  width:90%;
+  max-width:390px;
+  padding:34px 26px;
+  border-radius:32px;
+  background:rgba(255,255,255,.22);
+  backdrop-filter:blur(22px);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
   text-align:center;
-  box-shadow:0 0 280px var(--hot);
-  animation:pop 1s cubic-bezier(.18,1.7,.4,1);
+  animation:softIn .8s ease;
 }
 
-@keyframes pop{
-  0%{transform:scale(.2) rotate(-10deg);opacity:0}
-  100%{transform:scale(1)}
-}
+h1,h2,p{color:#fff}
+p{line-height:1.6}
 
-#text{
-  font-size:2.6rem;
-  color:var(--hot);
+.bear{
+  width:190px;
+  margin:14px auto;
+  animation:float 4s ease-in-out infinite;
 }
+.bear img{width:100%}
 
-.btn{
-  margin-top:40px;
-  padding:18px 60px;
-  font-size:1.1rem;
+button{
+  margin-top:18px;
+  padding:14px 34px;
   border:none;
   border-radius:999px;
-  background:linear-gradient(135deg,var(--hot),var(--pink));
+  background:linear-gradient(135deg,#ff7abf,#ff9edb);
   color:#fff;
-  font-weight:800;
+  font-size:17px;
   cursor:pointer;
-  display:none;
+  box-shadow:0 12px 30px rgba(255,122,191,.6);
+  transition:.25s;
+}
+button:hover{
+  transform:scale(1.08);
+}
+
+.alt{
+  background:transparent;
+  box-shadow:none;
+  border:2px dashed rgba(255,255,255,.6);
+}
+
+.popup-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.4s;
+}
+.popup-bg.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.popup{
+  background:linear-gradient(135deg,#ffb3d9,#caa8ff);
+  border-radius:32px;
+  padding:36px 26px;
+  width:85%;
+  max-width:360px;
+  text-align:center;
+  transform:scale(.7) rotate(-6deg);
+  transition:.45s cubic-bezier(.2,1.6,.4,1);
+}
+.popup-bg.active .popup{
+  transform:scale(1) rotate(0);
+}
+
+.end{
+  flex-direction:column;
+  background:linear-gradient(180deg,#ffb3d9,#7b2cbf);
+}
+.end h1{font-size:30px}
+.end p{font-size:18px; max-width:300px}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+@keyframes softIn{
+  from{opacity:0; transform:translateY(40px) scale(.95)}
+  to{opacity:1; transform:translateY(0) scale(1)}
 }
 </style>
 </head>
-
 <body>
 
-<div class="bear-wrap">
-  <div class="bear">
+<script>
+for(let i=0;i<22;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=6+Math.random()*6+"s";
+  h.style.opacity=Math.random()*0.5;
+  document.body.appendChild(h);
+}
+</script>
 
-    <div class="ear left"></div>
-    <div class="ear right"></div>
-
-    <div class="face">
-      <div class="eye left"></div>
-      <div class="eye right"></div>
-      <div class="blush left"></div>
-      <div class="blush right"></div>
-      <div class="nose"></div>
-      <div class="mouth"></div>
+<div class="step active" id="s1">
+  <div class="card">
+    <h1>🤭 อย่าเพิ่งคิดไกล</h1>
+    <p>เรามีเรื่องจะบอก…<br>แต่ไม่รู้ควรบอกไหม</p>
+    <div class="bear">
+      <img src="https://s12.gifyu.com/images/bkNEB.gif">
     </div>
-
-    <div class="arm left"></div>
-    <div class="arm right"></div>
-
-    <div class="envelope-wrap">
-      <div class="envelope" onclick="openLetter()">
-        <div class="env-top"></div>
-        <div class="env-heart"></div>
-      </div>
-    </div>
-
-    <div class="body"></div>
+    <button onclick="go(2)">อยากฟัง</button>
+    <p style="opacity:.7">หรือเธอจะไม่อยากรู้ก็ได้</p>
   </div>
-
-  <div class="hint">มีอะไรจะบอก…🤭</div>
 </div>
 
-<div class="overlay" id="overlay">
-<div class="popup">
-  <div id="text"></div>
+<div class="step" id="s2">
+  <div class="card">
+    <h2>😳 ถามจริง</h2>
+    <p>ถ้าเราบอกแล้ว<br>เธอจะไม่เขินใช่ไหม</p>
+    <button onclick="go(3)">ไม่เขินหรอก</button>
+    <button class="alt" onclick="this.innerText='…เริ่มเขินแล้ว'">เขินนิดหน่อย</button>
+  </div>
+</div>
 
-  <button class="btn" id="nextBtn" onclick="nextStep()">กดต่อ</button>
-  <button class="btn" id="yesBtn" onclick="finalReveal()">บอกสิ 💖</button>
-  <button class="btn" id="noBtn" onclick="tease()">ไม่บอก 😝</button>
+<div class="step" id="s3">
+  <div class="card">
+    <h2>🤫 งั้นฟังดี ๆ</h2>
+    <p>ตั้งใจอ่านนะ</p>
+    <button onclick="openPop()">พร้อม</button>
+  </div>
+</div>
 
-  <button class="btn" id="closeBtn" onclick="closeAll()">หมก</button>
+<div class="popup-bg" id="pop">
+  <div class="popup">
+    <h2>🤭 ไม่บอกหรอก</h2>
+    <p>
+      หมกไว้ก่อนดีกว่า<br>
+      เดี๋ยวเธอคิดไปไกลอีก
+    </p>
+    <button onclick="goEnd()">โดนปั่นแล้วสินะ</button>
+  </div>
+</div>
+
+<div class="step end" id="s4">
+  <h1>🤫</h1>
+  <p>
+    แกล้งเล่นเฉย ๆ<br>
+  </p>
 </div>
 
 <script>
-const overlay = document.getElementById("overlay");
-const textEl = document.getElementById("text");
-
-const nextBtn = document.getElementById("nextBtn");
-const yesBtn = document.getElementById("yesBtn");
-const closeBtn = document.getElementById("closeBtn");
-
-let step = 0;
-let teaseCount = 0;
-
-const teaseMessages = [
-  "ไม่บอกหรอกหมก 🤭",
-  "ถามอีกแล้วนะ 😝",
-  "ใจเย็นนน~",
-  "เขินนะเว้ย 😳",
-  "อยากรู้ขนาดนั้นเลยเหรออ~",
-  "รู้แล้วจะทำยังไงก่อน 😈",
-  "แอบยิ้มอยู่ใช่ปะ 😏"
-];
-
-const finalMessage = "ไม่บอกหรอกหมก 🤭";
-
-function hideAll(){
-  nextBtn.style.display = "none";
-  yesBtn.style.display = "none";
-  closeBtn.style.display = "none";
+function go(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
 }
-
-function typeWriter(text, callback){
-  textEl.innerHTML = "";
-  hideAll();
-  let i = 0;
-  function run(){
-    if(i < text.length){
-      textEl.innerHTML += text[i] === "\n" ? "<br>" : text[i];
-      i++;
-      setTimeout(run, 60 + Math.random()*80);
-    } else {
-      callback && callback();
-    }
-  }
-  run();
+function openPop(){
+  document.getElementById('pop').classList.add('active');
 }
-
-function randomTease(){
-  return teaseMessages[Math.floor(Math.random()*teaseMessages.length)];
-}
-
-function openLetter(){
-  step = 0;
-  teaseCount = 0;
-  overlay.style.display = "flex";
-  typeWriter("มีอะไรจะบอก…แต่ไม่บอก 😝", ()=>{
-    nextBtn.style.display = "inline-block";
-  });
-}
-
-function nextStep(){
-  teaseCount++;
-  if(teaseCount < 4){
-    typeWriter(randomTease(), ()=>{
-      nextBtn.style.display = "inline-block";
-    });
-  } else {
-    typeWriter("เอาจริงละ…จะบอกดีมั้ยน้าาาา 🤭", ()=>{
-      yesBtn.style.display = "inline-block";
-    });
-  }
-}
-
-yesBtn.addEventListener("mouseover", moveButton);
-yesBtn.addEventListener("touchstart", moveButton);
-
-function moveButton(){
-  const x = Math.random()*200 - 100;
-  const y = Math.random()*120 - 60;
-  yesBtn.style.transform = `translate(${x}px, ${y}px)`;
-}
-
-function finalReveal(){
-  typeWriter(finalMessage, ()=>{
-    closeBtn.style.display = "inline-block";
-  });
-}
-
-function closeAll(){
-  overlay.style.display = "none";
-  yesBtn.style.transform = "translate(0,0)";
+function goEnd(){
+  document.getElementById('pop').classList.remove('active');
+  go(4);
 }
 </script>
 
