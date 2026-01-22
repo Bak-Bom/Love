@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จดหมายลับ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#1a082a;
+  --bg2:#090413;
+  --fur:#e8c892;
+  --fur-dark:#d9b073;
+  --pink:#ff8fcf;
+  --hot:#ff4d9e;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Itim',cursive;
+  overflow:hidden;
+}
+
+.bear-wrap{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-18px)}
+}
+
+.hint{
+  margin-top:20px;
+  color:#ff9fcf;
+  font-size:1.4rem;
+  opacity:.85;
+  animation:blinkText 2.6s infinite;
+}
+
+@keyframes blinkText{
+  50%{opacity:.4}
+}
+
+.bear{
+  position:relative;
+  width:220px;
+  height:300px;
+}
+
+.ear{
+  position:absolute;
+  top:12px;
+  width:64px;
+  height:64px;
+  background:var(--fur-dark);
+  border-radius:50%;
+  z-index:1;
+}
+.ear.left{left:12px}
+.ear.right{right:12px}
+
+.face{
+  position:absolute;
+  top:48px;
+  left:50%;
+  transform:translateX(-50%);
+  width:170px;
+  height:160px;
+  background:var(--fur);
+  border-radius:50%;
+  box-shadow:inset 0 -8px 0 var(--fur-dark);
+  z-index:3;
+}
+
+.eye{
+  position:absolute;
+  top:62px;
+  width:16px;
+  height:16px;
+  background:#3a2817;
+  border-radius:50%;
+  animation:blink 4.8s infinite;
+}
+.eye.left{left:48px}
+.eye.right{right:48px}
+
+@keyframes blink{
+  0%,94%,100%{transform:scaleY(1)}
+  96%{transform:scaleY(.1)}
+}
+
+.blush{
+  position:absolute;
+  top:88px;
+  width:28px;
+  height:18px;
+  background:#ff9fbd;
+  border-radius:50%;
+  opacity:.7;
+}
+.blush.left{left:22px}
+.blush.right{right:22px}
+
+.nose{
+  position:absolute;
+  top:86px;
+  left:50%;
+  transform:translateX(-50%);
+  width:22px;
+  height:16px;
+  background:#5b3a1e;
+  border-radius:0 0 12px 12px;
+}
+.mouth{
+  position:absolute;
+  top:104px;
+  left:50%;
+  width:28px;
+  height:14px;
+  border-bottom:3px solid #5b3a1e;
+  border-radius:0 0 40px 40px;
+  transform:translateX(-50%);
+}
+
+.body{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:150px;
+  height:130px;
+  background:var(--fur);
+  border-radius:80px;
+  box-shadow:inset 0 -8px 0 var(--fur-dark);
+  z-index:2;
+}
+
+.arm{
+  position:absolute;
+  top:150px;
+  width:46px;
+  height:78px;
+  background:var(--fur);
+  border-radius:40px;
+  z-index:4;
+}
+.arm.left{
+  left:-6px;
+  transform-origin:top right;
+  animation:wave 3s ease-in-out infinite;
+}
+.arm.right{
+  right:-6px;
+  transform-origin:top left;
+  animation:wave 3s ease-in-out infinite;
+  animation-delay:1.5s;
+}
+
+@keyframes wave{
+  50%{transform:rotate(16deg)}
+}
+
+.envelope-wrap{
+  position:absolute;
+  top:168px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:6;
+}
+
+.envelope{
+  width:92px;
+  height:62px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 12px 36px #ff8fcf99;
+  cursor:pointer;
+  animation:envFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes envFloat{
+  50%{transform:translateY(-8px)}
+}
+
+.env-top{
+  position:absolute;
+  inset:0;
+  background:#ffe3f0;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  border-radius:12px 12px 0 0;
+}
+
+.env-heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:18px;
+  height:18px;
+  background:var(--hot);
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.env-heart::before,
+.env-heart::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:var(--hot);
+  border-radius:50%;
+}
+.env-heart::before{top:-50%}
+.env-heart::after{left:-50%}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(16px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+}
+
+.popup{
+  background:linear-gradient(135deg,#fff0f8,#ffd1f7);
+  padding:80px;
+  border-radius:60px;
+  text-align:center;
+  box-shadow:0 0 280px var(--hot);
+  animation:pop 1s cubic-bezier(.18,1.7,.4,1);
+}
+
+@keyframes pop{
+  0%{transform:scale(.2) rotate(-10deg);opacity:0}
+  100%{transform:scale(1)}
+}
+
+#text{
+  font-size:2.6rem;
+  color:var(--hot);
+}
+
+.btn{
+  margin-top:40px;
+  padding:18px 60px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--hot),var(--pink));
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bear-wrap">
+  <div class="bear">
+
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+
+    <div class="face">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="blush left"></div>
+      <div class="blush right"></div>
+      <div class="nose"></div>
+      <div class="mouth"></div>
+    </div>
+
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+
+    <div class="envelope-wrap">
+      <div class="envelope" onclick="openLetter()">
+        <div class="env-top"></div>
+        <div class="env-heart"></div>
+      </div>
+    </div>
+
+    <div class="body"></div>
+  </div>
+
+  <div class="hint">มีอะไรจะบอก…🤭</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div id="text"></div>
+    <button class="btn" id="closeBtn" onclick="closeAll()">หมก</button>
+  </div>
+</div>
+
+<script>
+const overlay=document.getElementById("overlay");
+const textEl=document.getElementById("text");
+const closeBtn=document.getElementById("closeBtn");
+
+const message="ไม่บอกหรอกหมก 🤭";
+
+function typeWriter(text){
+  textEl.innerHTML="";
+  closeBtn.style.display="none";
+  let i=0;
+  function run(){
+    if(i<text.length){
+      textEl.innerHTML+=text[i]==="\n"?"<br>":text[i];
+      i++;
+      setTimeout(run,70+Math.random()*60);
+    }else{
+      closeBtn.style.display="inline-block";
+    }
+  }
+  run();
+}
+
+function openLetter(){
+  overlay.style.display="flex";
+  typeWriter(message);
+}
+
+function closeAll(){
+  overlay.style.display="none";
+}
+</script>
+
+</body>
+</html>
